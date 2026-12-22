@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#0e141b" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Faro · Tu luz para aprender</title>
+  <style>html{background:#0e141b}</style>
+  <script>
+    /* Si falta un archivo (la página guardada es de una versión anterior), recarga una vez con la versión nueva. */
+    addEventListener('error',function(e){var t=e.target,u=t&&(t.src||t.href)||'';if(String(u).indexOf('/assets/')<0)return;try{if(+sessionStorage.getItem('faro.recarga')>Date.now()-60000)return;sessionStorage.setItem('faro.recarga',Date.now())}catch(x){return}location.replace(location.pathname+'?r='+Date.now()+location.hash)},true)
+  </script>
   <link rel="icon" href="./icono.svg" type="image/svg+xml" />
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
